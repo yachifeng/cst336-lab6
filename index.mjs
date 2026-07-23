@@ -69,10 +69,10 @@ app.post('/author/new', async (req, res) => {
 
 app.get('/author/edit', async (req, res) => {
   let authorId = req.query.authorId;
-  let sql = 'SELECT * FROM q_authors WHERE authorId = ? OR author_id = ?';
+  let sql = 'SELECT * FROM q_authors WHERE authorId = ?';
 
   try {
-    const [rows] = await pool.query(sql, [authorId, authorId]);
+    const [rows] = await pool.query(sql, [authorId]);
     if (rows.length === 0) {
       return res.status(404).send('Author not found');
     }
@@ -92,7 +92,7 @@ app.post('/author/edit', async (req, res) => {
   let { authorId, fName, lName, dob, dod, sex, country, profession, portrait, biography } = req.body;
   let sql = `UPDATE q_authors 
              SET firstName = ?, lastName = ?, dob = ?, dod = ?, sex = ?, country = ?, profession = ?, portrait = ?, biography = ? 
-             WHERE authorId = ? OR author_id = ?`;
+             WHERE authorId = ?`;
   let params = [
     fName, 
     lName, 
@@ -103,7 +103,6 @@ app.post('/author/edit', async (req, res) => {
     profession || null, 
     portrait || null, 
     biography || null, 
-    authorId,
     authorId
   ];
 
@@ -118,10 +117,10 @@ app.post('/author/edit', async (req, res) => {
 
 app.get('/author/delete', async (req, res) => {
   let authorId = req.query.authorId;
-  let sql = 'DELETE FROM q_authors WHERE authorId = ? OR author_id = ?';
+  let sql = 'DELETE FROM q_authors WHERE authorId = ?';
 
   try {
-    await pool.query(sql, [authorId, authorId]);
+    await pool.query(sql, [authorId]);
     res.redirect('/authors');
   } catch (err) {
     console.error(err);
@@ -185,11 +184,11 @@ app.get('/quote/edit', async (req, res) => {
   let quoteId = req.query.quoteId;
 
   try {
-    let quoteSql = 'SELECT * FROM q_quotes WHERE quoteId = ? OR quote_id = ?';
+    let quoteSql = 'SELECT * FROM q_quotes WHERE quoteId = ?';
     let authorSql = 'SELECT authorId, firstName, lastName FROM q_authors ORDER BY lastName';
     let categorySql = 'SELECT DISTINCT category FROM q_quotes ORDER BY category';
 
-    const [quote] = await pool.query(quoteSql, [quoteId, quoteId]);
+    const [quote] = await pool.query(quoteSql, [quoteId]);
     const [authors] = await pool.query(authorSql);
     const [categories] = await pool.query(categorySql);
 
@@ -206,8 +205,8 @@ app.get('/quote/edit', async (req, res) => {
 
 app.post('/quote/edit', async (req, res) => {
   let { quoteId, quote, authorId, category, likes } = req.body;
-  let sql = 'UPDATE q_quotes SET quote = ?, authorId = ?, category = ?, likes = ? WHERE quoteId = ? OR quote_id = ?';
-  let params = [quote, authorId, category, likes || 0, quoteId, quoteId];
+  let sql = 'UPDATE q_quotes SET quote = ?, authorId = ?, category = ?, likes = ? WHERE quoteId = ?';
+  let params = [quote, authorId, category, likes || 0, quoteId];
 
   try {
     await pool.query(sql, params);
@@ -220,10 +219,10 @@ app.post('/quote/edit', async (req, res) => {
 
 app.get('/quote/delete', async (req, res) => {
   let quoteId = req.query.quoteId;
-  let sql = 'DELETE FROM q_quotes WHERE quoteId = ? OR quote_id = ?';
+  let sql = 'DELETE FROM q_quotes WHERE quoteId = ?';
 
   try {
-    await pool.query(sql, [quoteId, quoteId]);
+    await pool.query(sql, [quoteId]);
     res.redirect('/quotes');
   } catch (err) {
     console.error(err);
