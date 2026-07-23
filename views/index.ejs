@@ -1,0 +1,28 @@
+<%- include("partials/header.ejs") %>
+
+<h1 class="mb-4">Famous Quotes - Admin Section</h1>
+
+<div class="row g-3">
+  <div class="col-md-3">
+    <a href="/authors" class="btn btn-warning btn-lg w-100 py-3 text-dark fw-bold">
+      <i class="bi bi-people fs-3 d-block mb-2"></i> Display Authors
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="/author/new" class="btn btn-success btn-lg w-100 py-3 fw-bold">
+      <i class="bi bi-person-plus fs-3 d-block mb-2"></i> Add Authors
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="/quotes" class="btn btn-warning btn-lg w-100 py-3 text-dark fw-bold">
+      <i class="bi bi-chat-left-quote fs-3 d-block mb-2"></i> Display Quotes
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="/quote/new" class="btn btn-success btn-lg w-100 py-3 fw-bold">
+      <i class="bi bi-quote fs-3 d-block mb-2"></i> Add Quotes
+    </a>
+  </div>
+</div>
+
+<%- include("partials/footer.ejs") %>

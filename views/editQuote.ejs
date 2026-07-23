@@ -1,0 +1,49 @@
+<%- include("partials/header.ejs") %>
+
+<h1 class="mb-4">Updating Quote Data</h1>
+
+<div class="card shadow-sm p-4 col-md-8">
+  <form method="POST" action="/quote/edit">
+    <input type="hidden" name="quoteId" value="<%= quote[0].quoteId %>">
+
+    <div class="row g-3">
+      <div class="col-12">
+        <label class="form-label fw-bold">Quote</label>
+        <textarea name="quote" class="form-control" rows="3" required><%= quote[0].quote %></textarea>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Author</label>
+        <select name="authorId" class="form-select" required>
+          <% for (let author of authors) { %>
+            <option value="<%= author.authorId %>" <%= author.authorId === quote[0].authorId ? 'selected' : '' %>>
+              <%= author.firstName %> <%= author.lastName %>
+            </option>
+          <% } %>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Category</label>
+        <select name="category" class="form-select" required>
+          <% for (let c of categories) { %>
+            <option value="<%= c.category %>" <%= c.category === quote[0].category ? 'selected' : '' %>>
+              <%= c.category %>
+            </option>
+          <% } %>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Likes</label>
+        <input type="number" name="likes" class="form-control" value="<%= quote[0].likes %>">
+      </div>
+
+      <div class="col-12">
+        <button type="submit" class="btn btn-warning"><i class="bi bi-check-circle me-1"></i> Update Quote</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<%- include("partials/footer.ejs") %>

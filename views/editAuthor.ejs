@@ -1,0 +1,62 @@
+<%- include("partials/header.ejs") %>
+
+<h1 class="mb-4">Updating Author Data</h1>
+
+<div class="card shadow-sm p-4 col-md-8">
+  <form method="POST" action="/author/edit">
+    <input type="hidden" name="authorId" value="<%= authorInfo[0].authorId %>">
+    
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label fw-bold">First Name</label>
+        <input type="text" name="fName" class="form-control" value="<%= authorInfo[0].firstName %>" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Last Name</label>
+        <input type="text" name="lName" class="form-control" value="<%= authorInfo[0].lastName %>" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Date of Birth</label>
+        <input type="date" name="dob" class="form-control" value="<%= authorInfo[0].dobISO %>">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Date of Death</label>
+        <input type="date" name="dod" class="form-control" value="<%= authorInfo[0].dodISO %>">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold me-3">Sex</label>
+        <div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="sex" value="M" <%= authorInfo[0].sex === 'M' ? 'checked' : '' %>>
+            <label class="form-check-label">Male</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="sex" value="F" <%= authorInfo[0].sex === 'F' ? 'checked' : '' %>>
+            <label class="form-check-label">Female</label>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Country</label>
+        <input type="text" name="country" class="form-control" value="<%= authorInfo[0].country %>">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Profession</label>
+        <input type="text" name="profession" class="form-control" value="<%= authorInfo[0].profession %>">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Portrait URL</label>
+        <input type="text" name="portrait" class="form-control" value="<%= authorInfo[0].portrait %>">
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-bold">Biography</label>
+        <textarea name="biography" class="form-control" rows="3"><%= authorInfo[0].biography %></textarea>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-warning"><i class="bi bi-check-circle me-1"></i> Update Author</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<%- include("partials/footer.ejs") %>

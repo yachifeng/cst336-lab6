@@ -1,0 +1,54 @@
+<%- include("partials/header.ejs") %>
+
+<h1 class="mb-4">Add New Quote</h1>
+
+<% if (typeof message !== "undefined") { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <%= message %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+
+<div class="card shadow-sm p-4 col-md-8">
+  <form method="POST" action="/quote/new">
+    <div class="row g-3">
+      <div class="col-12">
+        <label class="form-label fw-bold">Quote</label>
+        <textarea name="quote" class="form-control" rows="3" required></textarea>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Author</label>
+        <select name="authorId" class="form-select" required>
+          <option value="">Select an Author</option>
+          <% for (let author of authors) { %>
+            <option value="<%= author.authorId %>">
+              <%= author.firstName %> <%= author.lastName %>
+            </option>
+          <% } %>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Category</label>
+        <select name="category" class="form-select" required>
+          <option value="">Select a Category</option>
+          <% for (let c of categories) { %>
+            <option value="<%= c.category %>"><%= c.category %></option>
+          <% } %>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Likes</label>
+        <input type="number" name="likes" class="form-control" value="0">
+      </div>
+
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i> Add Quote</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<%- include("partials/footer.ejs") %>
